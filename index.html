@@ -374,6 +374,16 @@ window.addEventListener("pointerdown",toque,true);window.addEventListener("point
 $("bx").addEventListener("click",function(e){if(performance.now()-eng<700){eng=-1e9;e.stopPropagation();e.preventDefault()}},true);
 function arma(){toq=0;clearTimeout(tm);tm=setTimeout(comeca,1300)}
 if(document.getElementById("spl"))window.addEventListener("blocos-aberto",arma,{once:true});else arma()})();
+/* ---------- tela cheia no app instalado: quando a pessoa vai nos apps abertos e volta, o Chrome devolve a barra de cima.
+   No primeiro toque o app pede a tela inteira de novo. O botao voltar do celular sai da tela cheia antes de chegar aqui; entao essa saida tambem fecha a janela aberta. ---------- */
+(function(){var mm=window.matchMedia,E=document.documentElement;if(window.self!==window.top||!mm||!E.requestFullscreen||!(mm("(display-mode: fullscreen)").matches||mm("(display-mode: standalone)").matches))return;var pedi=-1e9,alta=0,troca=0,fora=-1e9;
+function mede(){if(document.fullscreenElement&&document.hasFocus())alta=Math.max(alta,window.innerHeight)}
+function pede1(){try{var p=E.requestFullscreen({navigationUI:"hide"});if(p&&p.then)p.then(function(){troca=0;setTimeout(mede,600)},function(){troca=0})}catch(e){troca=0}}
+function cheia(){var n=performance.now(),f=document.activeElement;if(n-pedi<900||f&&f.tagName==="INPUT")return;
+ if(!document.fullscreenElement){pedi=n;pede1()}else if(alta&&window.innerHeight<alta-12){pedi=n;troca=1;document.exitFullscreen().then(pede1,function(){troca=0})}}
+["pointerup","click"].forEach(function(t){window.addEventListener(t,cheia,true)});
+window.addEventListener("blur",function(){fora=performance.now()});
+document.addEventListener("fullscreenchange",function(){setTimeout(hfx,80);if(document.fullscreenElement||troca||!history.state)return;setTimeout(function(){if(!document.fullscreenElement&&!document.hidden&&document.hasFocus()&&performance.now()-fora>900&&history.state)history.back()},140)})})();
 requestAnimationFrame(quadro);busca();
 })();
 </script>
