@@ -75,6 +75,14 @@ h2{font-size:15px;font-weight:600;margin:0 0 10px}.rot{font-size:14px;color:var(
 #dic{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;transition:opacity .35s;background:linear-gradient(transparent 46%,rgba(0,0,0,.78) 66%)}#dic.on{opacity:1}
 #dic p{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom,0px));margin:0;text-align:center;font-size:16px;font-weight:600;color:#fff}#dic p small{display:block;font-size:13px;font-weight:400;color:#b4b4b4;margin-top:4px}
 #ded{position:absolute;left:0;top:74%;width:64px;height:76px;margin:-20px 0 0 -26px;opacity:0;will-change:transform,opacity}#ded i{position:absolute;left:0;top:-6px;width:44px;height:44px;border-radius:50%;background:rgba(255,217,102,.28);border:1.5px solid rgba(255,217,102,.75);will-change:transform}#ded svg{position:absolute;left:5px;top:6px}
+#gav{display:flex;flex-direction:column}#gav>*{flex:none}#gav>.tps{flex:1 0 auto;max-height:196px}#gav>.g{flex:3 0 auto;max-height:370px;grid-auto-rows:1fr}#gav .g .q{display:flex;flex-direction:column;justify-content:center}
+#fin{position:relative;flex:1 0 auto!important;max-height:104px;margin-top:9px;padding:12px 16px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:14px}#fin>div{min-width:0}#fin .r{display:block}#fin b{font-size:clamp(18px,5.6vw,23px);font-variant-numeric:tabular-nums}#irg{flex:1 1 60px;min-width:44px;max-width:124px;height:40px}
+#gav>#wq{flex:1 0 141px;height:auto;max-height:168px}#wv,#wc{position:absolute;inset:0}#wc:not([hidden]){display:flex;flex-direction:column;justify-content:center;align-items:stretch}#wc>b{display:block}
+/* a janela nao rola: se faltar altura, os quadros se apertam (.ap) e, em tela muito baixa, diminuem por igual (--enc) */
+#gav{overflow:hidden;touch-action:pan-x}#gav>*{zoom:var(--enc,1)}
+#gav.ap h1{margin-bottom:11px}#gav.ap>.tps{position:relative;padding:12px 16px;max-height:150px;display:flex;flex-direction:column;justify-content:center}#gav.ap .tps b{font-size:38px;margin-top:3px}#gav.ap #tpg{position:absolute;right:16px;bottom:15px;width:36%;height:42px;margin:0}
+#gav.ap .g .q{padding:9px 14px}#gav.ap .g b{margin-top:3px}#gav.ap .g small{margin-top:2px}#gav.ap #fin{padding:9px 16px}#gav.ap #fin b{margin-top:2px}#gav.ap #fin small{margin-top:1px}#gav.ap #irg{height:36px}
+#gav.ap>#wq{flex-basis:124px}#gav.ap #wv{padding:12px 16px}#gav.ap .bo{height:42px}#gav.ap #wc{padding-top:9px;padding-bottom:9px}#gav.ap #wc .du{margin-top:7px}#gav.ap #gqd{margin-top:9px}
 #gqd{font-size:11px;color:#666;text-align:center;margin-top:12px;line-height:1.4}
 @media (prefers-reduced-motion:reduce){#hpg>#ini,#hpg>#ini::after,#gav{animation:none!important}}
 #som{position:absolute;right:20px;top:calc(14px + env(safe-area-inset-top,0px));height:44px;padding:0;background:none;border:0;display:flex;align-items:center;z-index:3}
@@ -108,6 +116,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 10px}.rot{font-size:14px;color:var(
 <div class="q"><div class="r">Taxa média</div><b id="k5">--</b><small id="k5s">por transação</small></div>
 <div class="q"><div class="r">Validadores</div><b id="k6">--</b><small>ativos agora</small></div>
 <div class="q"><div class="r">Nós</div><b id="k7">--</b><small id="k7s">na rede toda</small></div></div>
+<div class="q" id="fin"><div><div class="r">Tempo de irreversibilidade</div><b><span id="k10">--</span><em>ms</em></b><small id="k10s">medindo na rede…</small></div><canvas id="irg" aria-hidden="true"></canvas></div>
 <div class="q" id="wq" style="margin-top:9px"><div id="wv"><div class="wt"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="17" r="14.5"/><path d="M21.4 12.8c-.7-1.6-2.3-2.3-4.4-2.3-2.5 0-4.3 1.200-4.300 3.100 0 4.500 9 2.200 9 6.700 0 2-1.900 3.200-4.600 3.200-2.300 0-4-.9-4.700-2.600M17 8v18"/></svg><div><b>Acompanhe sua wallet</b><small>Cole o endereço e veja seus APT</small></div></div><button class="bo" id="wa" type="button">Adicionar wallet</button></div>
 <button id="wc" type="button" hidden aria-label="Minha wallet, tocar para editar"><span class="r"><span id="wn">Wallet Aptos</span><span id="wp">--</span></span><b><span id="wb">--</span><em>APT</em></b><span class="wl"><span id="wu">buscando na rede…</span><span id="ws"></span></span><span class="du"><span><strong id="wm">--</strong><span id="wml">preço médio</span></span><span><strong id="wg">--</strong><span id="wgl">resultado</span></span></span></button></div>
 <div id="gqd">Dados públicos da rede Aptos · app independente</div></aside></div>
@@ -131,9 +140,9 @@ function toast(t){var e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(t
 /* hora da rede vem em microssegundos, sem fuso (UTC) */
 function hora(s){if(/^\d+$/.test(s))return Number(s)/1000;var m=/^(.*?)(\.\d+)?Z?$/.exec(s);return Date.parse(m[1]+"Z")+(m[2]?Number("0"+m[2])*1000:0)}
 function quando(ms){var d=new Date(ms),p=function(n,k){return String(n).padStart(k||2,"0")};return d.toLocaleDateString("pt-BR")+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())+","+p(d.getMilliseconds(),3)}
-function pede(u,corpo){var c=new AbortController(),t=setTimeout(function(){c.abort()},14000);
- return fetch(u,{method:corpo?"POST":"GET",headers:corpo?{"content-type":"application/json"}:{accept:"application/json"},body:corpo?JSON.stringify(corpo):undefined,cache:"no-store",signal:c.signal}).then(function(r){if(!r.ok){var e=new Error("http");e.st=r.status;throw e}return r.json()}).then(function(j){clearTimeout(t);return j},function(e){clearTimeout(t);throw e})}
-function rest(p){return pede(API+p)}
+function pede(u,corpo,m){if(m)m.a=performance.now();var c=new AbortController(),t=setTimeout(function(){c.abort()},14000);
+ return fetch(u,{method:corpo?"POST":"GET",headers:corpo?{"content-type":"application/json"}:{accept:"application/json"},body:corpo?JSON.stringify(corpo):undefined,cache:"no-store",signal:c.signal}).then(function(r){if(m)m.b=performance.now();if(!r.ok){var e=new Error("http");e.st=r.status;throw e}return r.json()}).then(function(j){clearTimeout(t);return j},function(e){clearTimeout(t);throw e})}
+function rest(p,m){return pede(API+p,null,m)}
 function gql(q,v){return pede(API+"/graphql",{query:q,variables:v||{}}).then(function(j){if(!j.data)throw new Error("gql");return j.data})}
 /*DEMO*/
 var NOMES=[[/transfer/i,"Transferência"],[/(cancel)\w*order/i,"Cancelou ordem"],[/order/i,"Ordem em corretora"],[/swap|exchange|trade/i,"Troca de moedas"],[/unstake|unlock|withdraw/i,"Retirada"],[/stake|deposit|supply|add_liquidity/i,"Depósito"],[/claim|harvest/i,"Resgate"],[/mint/i,"Criação de token"],[/burn/i,"Queima de token"],[/borrow/i,"Empréstimo"],[/repay/i,"Pagamento de empréstimo"],[/vote/i,"Voto"],[/register|create_account/i,"Cadastro"],[/publish|deploy/i,"Novo contrato"],[/oracle|price|update/i,"Atualização de dados"]];
@@ -144,7 +153,7 @@ var Q1="query B($h:bigint!,$n:Int!){b:block_metadata_transactions(limit:$n,order
 /* Os blocos vem do no da rede, ate 100 por pedido. Se ele pedir calma (limite por internet), o indice da Aptos assume por um minuto, com pedidos maiores e mais espacados.
    A tela mostra tudo alguns segundos depois, no ritmo verdadeiro, para nunca faltar bloco entre um pedido e outro. */
 var noAte=0,grAte=0,LAG=4300,des=null,ultR=0;
-function doNo(){var f=!ult||performance.now()-ultR>9000;return rest("/accounts/0x1/events/0x1::block::BlockResource/new_block_events?limit=100"+(f?"":"&start="+(ult+1))).then(function(j){return j.map(function(x){return {h:Number(x.data.height),v:Number(x.version),t:Number(x.data.time_microseconds)/1000,q:limpo(x.data.proposer)}})})}
+function doNo(){var m={},f=!ult||performance.now()-ultR>9000;return rest("/accounts/0x1/events/0x1::block::BlockResource/new_block_events?limit=100"+(f?"":"&start="+(ult+1)),m).then(function(j){if(j.length&&(f||j.length<100)&&m.b)latencia(m,Number(j[j.length-1].data.time_microseconds)/1000);return j.map(function(x){return {h:Number(x.data.height),v:Number(x.version),t:Number(x.data.time_microseconds)/1000,q:limpo(x.data.proposer)}})})}
 function doIndice(){var pri=!ult||performance.now()-ultR>18000;return gql(Q1,{h:ult,n:pri?250:400}).then(function(d){return d.b.map(function(x){return {h:Number(x.block_height),v:Number(x.version),t:hora(x.timestamp),q:limpo(x.proposer)}}).reverse()})}
 function busca(){if(document.hidden||buscaOn)return;buscaOn=true;var ag=performance.now(),no=ag>=noAte||ag<grAte&&noAte<=grAte;
  (no?doNo():doIndice()).then(function(L){var fim=performance.now();erros=0;$("est").textContent="";L=L.filter(function(x){return x.h>ult});LAG=no?4300:11500;espera=no?(L.length>99&&ult?250:2900):9000;
@@ -296,7 +305,7 @@ document.addEventListener("visibilitychange",function(){if(AC&&somOn){if(documen
 /* ---------- numeros da rede ---------- */
 var SG=[],KD=null,kT=0,kB=0,NV=0,APTU=0;
 function conta1(a){var s=Math.floor(a.t/1000),u=SG[SG.length-1];if(!u||s>u.s){if(u&&s-u.s>1&&s-u.s<70)for(var i=u.s+1;i<s;i++)SG.push({s:i,n:0});SG.push({s:s,n:0});while(SG.length>62)SG.shift();if(SG.length>2)tps()}SG[SG.length-1].n+=a.n||0}
-function tps(){var L=SG.slice(1,-1);$("k1").textContent=L.length?mil(L[L.length-1].n):"--";if(!$("hpg").classList.contains("p2")&&!abrindo)return;var c=$("tpg"),w=c.clientWidth,h=c.clientHeight,r=Math.min(3,window.devicePixelRatio||1);if(!w)return;c.width=Math.round(w*r);c.height=Math.round(h*r);var k=c.getContext("2d"),m=1,p=w/60;L.forEach(function(x){if(x.n>m)m=x.n});k.scale(r,r);L.forEach(function(x,i){var a=Math.max(2,x.n/m*h),X=w-(L.length-i)*p;k.fillStyle=i===L.length-1?"#ffd966":"rgba(230,230,230,"+(.16+.34*i/L.length).toFixed(2)+")";k.beginPath();if(k.roundRect)k.roundRect(X,h-a,Math.max(1.6,p-1.8),a,1.6);else k.rect(X,h-a,p-1.8,a);k.fill()})}
+function tps(){var L=SG.slice(1,-1);$("k1").textContent=L.length?mil(L[L.length-1].n):"--";if(!$("hpg").classList.contains("p2")&&!abrindo)return;var c=$("tpg"),w=c.clientWidth,h=c.clientHeight,r=Math.min(3,window.devicePixelRatio||1);if(!w)return;c.width=Math.round(w*r);c.height=Math.round(h*r);var k=c.getContext("2d"),m=1,nb2=w<135?32:60,p=w/nb2;L=L.slice(-nb2);L.forEach(function(x){if(x.n>m)m=x.n});k.scale(r,r);L.forEach(function(x,i){var a=Math.max(2,x.n/m*h),X=w-(L.length-i)*p;k.fillStyle=i===L.length-1?"#ffd966":"rgba(230,230,230,"+(.16+.34*i/L.length).toFixed(2)+")";k.beginPath();if(k.roundRect)k.roundRect(X,h-a,Math.max(1.6,p-1.8),a,1.6);else k.rect(X,h-a,p-1.8,a);k.fill()})}
 function grande(n){return n>=1e9?(n/1e9).toLocaleString("pt-BR",{maximumFractionDigits:2})+" bi":n>=1e6?(n/1e6).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+" mi":mil(n)}
 function dia(s){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s);return m?"em "+m[3]+"/"+m[2]:"por dia"}
 function ultimo(L){return (L||[]).slice().sort(function(a,b){return a.date<b.date?-1:1}).pop()}
@@ -314,10 +323,19 @@ function numeros(){var n=Date.now();if(kB||n-kT<(KD?24e4:15e3))return;kB=1;kT=n;
    /* reserva: media das taxas das transacoes mais recentes */
    var z=topo?topo.v:0;if(!z)throw 0;return gql("query G($a:bigint!,$z:bigint!){f:fungible_asset_activities(limit:400,where:{transaction_version:{_gte:$a,_lt:$z},is_gas_fee:{_eq:true}}){amount}}",{a:z-900,z:z-300}).then(function(d){if(!d.f.length)throw 0;return d.f.reduce(function(s,x){return s+Number(x.amount)},0)/d.f.length/1e8})}).then(function(f){return usd.then(function(){$("k5").textContent="";$("k5").appendChild(document.createTextNode(f.toLocaleString("pt-BR",{maximumSignificantDigits:2,maximumFractionDigits:8})));$("k5").appendChild(el("em","","APT"));if(APTU)$("k5s").textContent="≈ US$ "+(f*APTU).toLocaleString("pt-BR",{maximumSignificantDigits:2,maximumFractionDigits:8})})}));
  Promise.all(fim.map(function(p){return p.catch(function(){})})).then(function(){kB=0})}
+/* ---------- tempo de irreversibilidade: na Aptos a transacao e definitiva quando o bloco e confirmado. O app cronometra isso de verdade:
+   hora certa em que o bloco ja aparece confirmado num no publico, menos a hora em que ele nasceu. Usa o mesmo pedido que ja traz os blocos.
+   O relogio do celular pode estar errado, entao a hora certa vem de um servidor, descontando metade da ida e volta. ---------- */
+var RE=null,RT=-1e9,LT=[],mv=0;
+function acerta(){if(performance.now()-RT<6e5)return;RT=performance.now();var me=1e9,n=0;(function vai(){var m={};pede("https://data-api.binance.vision/api/v3/time",null,m).then(function(j){var v=m.b-m.a;if(n&&v<me&&v<1500&&j.serverTime>0){me=v;RE=j.serverTime-(m.a+m.b)/2}},function(){}).then(function(){if(++n<5)vai();else if(me>1e8)RT=performance.now()-5.7e5})})()}
+function latencia(m,t){acerta();if(RE===null)return;var v=m.b-m.a,x=RE+(m.a+m.b)/2-t;mv=mv?Math.min(mv*1.02,v):v;if(v>mv*1.8+40||x<=0||x>8000)return;LT.push({e:m.b,x:x});while(LT.length>34)LT.shift();irrev()}
+function irrev(){var n=performance.now(),L=LT.filter(function(o){return n-o.e<62000}).map(function(o){return o.x}).sort(function(a,b){return a-b});
+ if(L.length<2){$("k10").textContent="--";$("k10s").textContent="medindo na rede…"}else{var c=L.length>7?Math.floor(L.length*.1):0,M=L.slice(c,L.length-c),s=M.reduce(function(a,b){return a+b},0)/M.length;$("k10").textContent=mil(s);$("k10s").textContent="média do último minuto"}
+ if(!HP.classList.contains("p2")&&!abrindo)return;var c2=$("irg"),w=c2.clientWidth,h=c2.clientHeight,r=Math.min(3,window.devicePixelRatio||1);if(!w)return;c2.width=Math.round(w*r);c2.height=Math.round(h*r);var k=c2.getContext("2d"),N=30,p=w/N,V=LT.slice(-N),mx=Math.max.apply(null,V.map(function(o){return o.x}).concat([1]));k.scale(r,r);V.forEach(function(o,i){var a=Math.max(2,o.x/mx*h),X=w-(V.length-i)*p;k.fillStyle=i===V.length-1?"#ffd966":"rgba(230,230,230,"+(.16+.34*i/V.length).toFixed(2)+")";k.beginPath();if(k.roundRect)k.roundRect(X,h-a,Math.max(1.4,p-1.8),a,1.4);else k.rect(X,h-a,p-1.8,a);k.fill()})}
 /* ---------- puxar para o lado ---------- */
 var HP=$("hpg"),abrindo=false,HSDA=false,volta=false;try{HSDA=CSS.supports("animation-timeline:scroll()")&&CSS.supports("container-type:inline-size")}catch(e){}
 function hm(){var b=$("gav");return b.offsetLeft+b.offsetWidth-HP.clientWidth}
-function hfx(){var m=hm();if(m<=0)return;$("sn1").style.left=m+"px";var p=Math.max(0,Math.min(1,HP.scrollLeft/m)),e=1-(1-p)*(1-p);if(p>.02&&!abrindo){abrindo=true;numeros();carteira();tps()}if(p<=.02)abrindo=false;
+function hfx(){var m=hm();if(m<=0)return;$("sn1").style.left=m+"px";var p=Math.max(0,Math.min(1,HP.scrollLeft/m)),e=1-(1-p)*(1-p);if(p>.02&&!abrindo){abrindo=true;encaixa();numeros();carteira();tps();irrev()}if(p<=.02)abrindo=false;
  var on=p>.5;if(on!==HP.classList.contains("p2")){HP.classList.toggle("p2",on);$("pts").children[0].className=on?"":"on";$("pts").children[1].className=on?"on":"";if(on){if(!(history.state&&history.state.g))history.pushState({g:1},"")}else if(history.state&&history.state.g){volta=true;history.back()}}
  if(HSDA)return;var a=$("ini"),b=$("gav");a.style.transform="scale("+(1-.14*e).toFixed(4)+")";a.style.setProperty("--dm",(.55*e).toFixed(3));a.style.borderRadius=p>.01?"40px":"0";b.style.transform="translate3d("+((1-e)*96).toFixed(1)+"px,0,0)";b.style.opacity=(.3+.7*e).toFixed(3)}
 function fechaG(){HP.scrollTo({left:0,behavior:"smooth"})}
@@ -353,7 +371,7 @@ function wFecha(){if(document.activeElement)document.activeElement.blur();$("wj"
 $("wa").onclick=$("wc").onclick=wAbre;$("wx").onclick=function(){history.back()};$("wj").onclick=function(e){if(e.target===this)history.back()};$("wi").oninput=wLe;
 $("wf").onsubmit=function(e){e.preventDefault();var a=wLe();if(!a)return;var n=$("wo").value.trim(),t=$("wr").value.trim().replace(/[^0-9.,]/g,""),p=Number(t.indexOf(",")>=0?t.replace(/\./g,"").replace(",","."):t)||0;if(!W||W.a!==a){W={a:a};wSal=null;p=0}W.n=n;W.pm=p>0?p:0;wGuarda();wDesenha();carteira(1);history.back()};
 $("wd").onclick=function(){W=null;wSal=null;wGuarda();wDesenha();toast("Wallet removida");history.back()};
-wDesenha();setInterval(function(){if(HP.classList.contains("p2"))carteira()},15000);
+wDesenha();setInterval(function(){if(HP.classList.contains("p2")){carteira();irrev()}},15000);
 /* ---------- dica da primeira vez: o dedo puxa, a tela vai junto e mostra a ponta da outra janela. So aparece uma vez ---------- */
 (function(){try{if(localStorage.getItem("blocos-dica"))return}catch(e){return}
 var D=$("dic"),F=$("ded"),A=F.firstChild,t0=0,n=0,toq=0,vivo=false,fim=false,eng=-1e9,CIC=2600,tm=0;
@@ -384,6 +402,8 @@ function cheia(){var n=performance.now(),f=document.activeElement;if(n-pedi<900|
 ["pointerup","click"].forEach(function(t){window.addEventListener(t,cheia,true)});
 window.addEventListener("blur",function(){fora=performance.now()});
 document.addEventListener("fullscreenchange",function(){setTimeout(hfx,80);if(document.fullscreenElement||troca||!history.state)return;setTimeout(function(){if(!document.fullscreenElement&&!document.hidden&&document.hasFocus()&&performance.now()-fora>900&&history.state)history.back()},140)})})();
+function encaixa(){var g=$("gav"),a=document.activeElement;if(a&&a.tagName==="INPUT")return;g.style.removeProperty("--enc");g.classList.remove("ap");if(g.scrollHeight>g.clientHeight+1){g.classList.add("ap");for(var i=0,z=1;i<5&&g.scrollHeight>g.clientHeight+1&&z>.5;i++){var s=getComputedStyle(g),p=parseFloat(s.paddingTop)+parseFloat(s.paddingBottom);z*=Math.max(.6,(g.clientHeight-p)/(g.scrollHeight-p))*.997;g.style.setProperty("--enc",z.toFixed(4))}}g.scrollTop=0;tps();irrev()}
+window.addEventListener("resize",encaixa);encaixa();setTimeout(encaixa,700);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(encaixa);
 requestAnimationFrame(quadro);busca();
 })();
 </script>
